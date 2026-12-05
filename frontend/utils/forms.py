@@ -27,12 +27,19 @@ def safe_index(options: list, value, fallback: int = 0) -> int:
 
 
 def render_welcome_back(profile: dict):
-    """Greet a visitor who has already filled in the form once."""
+    """
+    Greet a visitor who has already filled in the form once.
+
+    The message sits inside a container with key="welcome_back". Streamlit
+    turns that key into a CSS class, which lets utils/style.py repaint the
+    box in our own colours instead of Streamlit's default green.
+    """
     greeting = f"Welcome back, {profile['name']}!" if profile.get("name") else "Welcome back!"
-    st.success(
-        f"**{greeting}** We kept your answers, so you only need to change "
-        "what is different this time."
-    )
+    with st.container(key="welcome_back"):
+        st.success(
+            f"**{greeting}** We kept your answers, so you only need to change "
+            "what is different this time."
+        )
 
 
 def render_recommendation_form(form_key: str = "recommendation_form"):

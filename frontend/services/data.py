@@ -30,8 +30,10 @@ import streamlit as st
 # Where the files are
 # ---------------------------------------------------------------------------
 
-# services/data.py -> services/ -> project root
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# frontend/services/data.py -> services/ -> frontend/ -> project root.
+# The data/ folder stays at the project root, next to frontend/, ml/ and the
+# two backends, so the whole team reads exactly the same files.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 SAMPLE_DIR = PROJECT_ROOT / "data" / "sample"
 COLLECTED_DIR = PROJECT_ROOT / "data" / "collected"

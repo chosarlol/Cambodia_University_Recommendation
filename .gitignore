@@ -1,5 +1,65 @@
-.venv/
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Secrets and local settings - never commit these
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+frontend/.streamlit/secrets.toml
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Notebooks
+# ---------------------------------------------------------------------------
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Data - raw and collected data IS committed (the team needs it).
+# Only what a script can rebuild is ignored.
+# ---------------------------------------------------------------------------
+data/processed/*
+!data/processed/.gitkeep
+
+# ---------------------------------------------------------------------------
+# Trained models and generated figures - rebuilt by:
+#   python -m ml.train       and      python -m ml.evaluate
+# ---------------------------------------------------------------------------
+models/*
+!models/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+
+# ---------------------------------------------------------------------------
+# Backends
+# ---------------------------------------------------------------------------
+db.sqlite3
+db.sqlite3-journal
+backend_django/staticfiles/
+backend_django/media/
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Project notes that are not part of the deliverable
+# ---------------------------------------------------------------------------
 CLAUDE.md

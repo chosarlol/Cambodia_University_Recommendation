@@ -1,0 +1,21 @@
+# Libraries the Streamlit website needs.
+#
+# Install from the project root:   pip install -r frontend/requirements.txt
+# Streamlit Community Cloud picks this file up by itself, because it sits next
+# to the app script (frontend/app.py).
+
+# 1.46+ is required for st.navigation(position="top"); 1.67 is the version the
+# app was built and tested on, so that is the floor we deploy with.
+streamlit>=1.67
+pandas>=2.0
+
+# Charts on the Results / Compare pages.
+plotly>=5.20
+
+# The map of university locations (coordinates already load from the KML).
+folium>=0.16
+streamlit-folium>=0.21
+
+# Used once the pages call the FastAPI / Django backend instead of reading the
+# CSV files directly through frontend/services/data.py.
+requests>=2.31

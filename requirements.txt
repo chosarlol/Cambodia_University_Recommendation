@@ -1,7 +1,21 @@
-# 1.46+ is required for st.navigation(position="top"); 1.67 is the version the
-# app was built and tested on, so that is the floor we deploy with.
-streamlit>=1.67
+# Data science and notebook libraries - the ML side of the project.
+#
+#   pip install -r requirements.txt                   # this file: ml/, notebooks/, tests/
+#   pip install -r frontend/requirements.txt          # the Streamlit website
+#   pip install -r backend_fastapi/requirements.txt   # OR backend_django/requirements.txt
+#
+# The website does NOT need this file, and the ML pipeline does not need
+# Streamlit, so each part is installed on its own.
+
 pandas>=2.0
-plotly>=5.20
-folium>=0.16
-streamlit-folium>=0.21
+numpy>=1.26
+scikit-learn>=1.4
+joblib>=1.3
+matplotlib>=3.8
+seaborn>=0.13
+
+# Notebooks (notebooks/01..04)
+jupyterlab>=4.0
+
+# Tests (tests/test_pipeline.py)
+pytest>=8.0

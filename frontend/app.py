@@ -1,20 +1,34 @@
 """
 Cambodia University Recommendation - entry point and landing page.
 
-Run the app with:   streamlit run app.py
+Run the app from the project root with:
+
+    streamlit run frontend/app.py
+
+(or "cd frontend" first and then "streamlit run app.py" - both work)
 
 This file does three jobs:
   1. sets up the page and the top navigation bar,
   2. keeps the visitor's answers in st.session_state,
   3. draws the Home (landing) page.
 
-All data comes from services/data.py. This file never opens a data file itself.
+All data comes from frontend/services/data.py. This file never opens a data
+file itself. The CSV / KML files live in data/ at the project root, which the
+ML pipeline (ml/) and the two backends read as well.
 """
+
+from pathlib import Path
 
 import streamlit as st
 
 from services import data
 from utils import forms, state, style
+
+# The frontend/ folder. Streamlit resolves a plain relative path against the
+# working directory, so "assets/logo.svg" only works when the app is started
+# from inside frontend/. Building the paths from this constant means the app
+# runs the same from the project root or from frontend/.
+APP_DIR = Path(__file__).resolve().parent
 
 # This must be the very first Streamlit command.
 st.set_page_config(
@@ -80,9 +94,8 @@ def _image_as_data_url(path: str) -> str:
     inside the page itself. Cached, so each file is read only once.
     """
     import base64
-    from pathlib import Path
 
-    file = Path(__file__).parent / path
+    file = APP_DIR / path
     if not file.exists():
         return ""
     kind = "png" if file.suffix.lower() == ".png" else "jpeg"
@@ -238,6 +251,7 @@ def render_quick_form():
         "Quick recommendation form",
         "Nothing here is compulsory except your budget - choose "
         '"Not sure yet" or "No budget limit" if you do not know.',
+        
     )
 
     # A short hint when the visitor arrived here from the "Recommend for me" card.
@@ -365,7 +379,7 @@ def main():
     style.apply_style()
 
     # The site name/logo in the top bar, next to the navigation links.
-    st.logo("assets/logo.svg", size="large")
+    st.logo(str(APP_DIR / "assets" / "logo.svg"), size="large")
 
     current_page = build_navigation()
     current_page.run()

@@ -8,15 +8,46 @@ page looks the same. Pages only need to call `apply_style()` once at the top.
 
 import streamlit as st
 
-# ---------------------------------------------------------------------------
-# Colours used across the whole site. Change them here only.
-# (They match the values in .streamlit/config.toml.)
-# ---------------------------------------------------------------------------
-BLUE = "#1a56db"        # main brand colour (buttons, links)
-DARK_BLUE = "#15317e"   # headings and the hero background
-GOLD = "#f0b429"        # small accent colour
-GREY_TEXT = "#5b6779"   # soft grey for secondary text
-LIGHT_BG = "#f5f7fb"    # page background for cards and sections
+# ===========================================================================
+# EVERY COLOUR ON THE WEBSITE IS IN THIS ONE BLOCK.
+#
+# Nothing below this block contains a colour of its own, so this is the only
+# place you ever need to edit. Each line says exactly what it paints.
+#
+# Rule of thumb for any box: a DARK background needs light text, a PALE
+# background needs dark text. Otherwise the words disappear.
+# ===========================================================================
+
+# --- The brand -------------------------------------------------------------
+BLUE = "#1a56db"        # buttons, links, the step numbers
+DARK_BLUE = "#15317e"   # headings, and the dark end of the hero banner
+GOLD = "#f0b429"        # the word "Cambodia" in the hero headline
+
+# --- Text ------------------------------------------------------------------
+WHITE = "#ffffff"       # text on top of anything dark; card backgrounds
+GREY_TEXT = "#5b6779"   # section subtitles and the footer
+HERO_TEXT = "#dbe5ff"   # the pale blue sentence under the hero headline
+
+# --- Backgrounds and lines -------------------------------------------------
+LIGHT_BG = "#f5f7fb"    # page background behind the cards
+CARD_BG = WHITE         # inside of every bordered card
+BORDER = "#e3e8f0"      # card borders and the line above the footer
+
+# --- Shadows and see-through colours ---------------------------------------
+# A see-through colour needs its red/green/blue numbers, not a "#" value,
+# because CSS writes it as rgba(red, green, blue, how-solid).
+# These two are the same colours as DARK_BLUE and WHITE above.
+DARK_BLUE_RGB = "21, 49, 126"   # DARK_BLUE, used for the shade over the hero photo
+WHITE_RGB = "255, 255, 255"     # WHITE, used for the name button on the hero
+CARD_SHADOW = "rgba(20, 40, 80, 0.06)"    # soft shadow under every card
+BUTTON_SHADOW = "rgba(0, 0, 0, 0.25)"     # shadow under the hero name button
+
+# --- The "Welcome back" box (Home and Find My University) ------------------
+# Streamlit's st.success() is green by default. These three repaint it.
+# The values below are Streamlit's own green, so it looks normal.
+WELCOME_BG = "#eafaf1"      # pale green background
+WELCOME_BORDER = "#8fd9b6"  # the line around it
+WELCOME_TEXT = "#177233"    # the words and the tick icon
 
 
 # The CSS below is plain web styling. Streamlit lets us inject it as HTML.
@@ -40,20 +71,20 @@ footer {{ visibility: hidden; height: 0; }}
 /* ---------- 3. The hero (big blue banner at the top of Home) ---------- */
 .hero {{
     background: linear-gradient(135deg, {DARK_BLUE} 0%, {BLUE} 100%);
-    color: #ffffff;
+    color: {WHITE};
     border-radius: 18px;
     padding: 46px 40px 40px 40px;
     margin-bottom: 26px;
 }}
 .hero h1 {{
-    color: #ffffff;
+    color: {WHITE};
     font-size: 2.5rem;
     line-height: 1.15;
     margin: 0 0 12px 0;
     font-weight: 700;
 }}
 .hero p {{
-    color: #dbe5ff;
+    color: {HERO_TEXT};
     font-size: 1.08rem;
     margin: 0;
     max-width: 640px;
@@ -81,9 +112,9 @@ footer {{ visibility: hidden; height: 0; }}
     position: absolute;
     inset: 0;
     background: linear-gradient(100deg,
-        rgba(21, 49, 126, 0.85) 0%,
-        rgba(21, 49, 126, 0.55) 45%,
-        rgba(21, 49, 126, 0.05) 100%);
+        rgba({DARK_BLUE_RGB}, 0.85) 0%,
+        rgba({DARK_BLUE_RGB}, 0.55) 45%,
+        rgba({DARK_BLUE_RGB}, 0.05) 100%);
 }}
 .hero-text {{ position: relative; }}
 
@@ -99,13 +130,13 @@ footer {{ visibility: hidden; height: 0; }}
     z-index: 2;
 }}
 [class*="st-key-hero_link_"] button {{
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba({WHITE_RGB}, 0.92);
     color: {DARK_BLUE};
     border: none;
     border-radius: 999px;
     padding: 6px 16px;
     font-weight: 600;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 2px 10px {BUTTON_SHADOW};
 }}
 [class*="st-key-hero_link_"] button:hover {{
     background: {GOLD};
@@ -117,7 +148,33 @@ footer {{ visibility: hidden; height: 0; }}
     .hero-slide-0, .st-key-hero_link_0 {{ opacity: 1; visibility: visible; }}
 }}
 
+/* ---------- The "Welcome back" box ----------
+   st.success() is green by default. The message is wrapped in a container
+   with key="welcome_back" (see utils/forms.py), which Streamlit turns into
+   the class .st-key-welcome_back, and that is what we repaint here.
+
+   Two things make this fiddly, and both rules below are needed:
+   1. The green background is NOT on the outer stAlert box - it sits on the
+      stAlertContainer inside it. Painting only the outer box leaves the
+      green showing, so we paint both.
+   2. The text and the tick icon are coloured on the elements inside, which
+      is why the second rule uses "*" to reach all of them.
+   "!important" is needed because Streamlit's own stylesheet is more
+   specific than ours. */
+.st-key-welcome_back [data-testid="stAlert"],
+.st-key-welcome_back [data-testid="stAlertContainer"] {{
+    background-color: {WELCOME_BG} !important;
+    border-radius: 8px;
+}}
+.st-key-welcome_back [data-testid="stAlert"] {{
+    border: 1px solid {WELCOME_BORDER};
+}}
+.st-key-welcome_back [data-testid="stAlert"] * {{
+    color: {WELCOME_TEXT} !important;
+}}
+
 /* ---------- 4. Section titles ---------- */
+
 .section-title {{
     font-size: 1.45rem;
     font-weight: 700;
@@ -133,9 +190,9 @@ footer {{ visibility: hidden; height: 0; }}
 /* ---------- 5. Cards (Streamlit containers with border=True) ---------- */
 [data-testid="stVerticalBlockBorderWrapper"] {{
     border-radius: 14px;
-    border: 1px solid #e3e8f0;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgba(20, 40, 80, 0.06);
+    border: 1px solid {BORDER};
+    background: {CARD_BG};
+    box-shadow: 0 1px 3px {CARD_SHADOW};
 }}
 .card-icon {{ font-size: 2rem; line-height: 1; }}
 .card-title {{
@@ -183,7 +240,7 @@ footer {{ visibility: hidden; height: 0; }}
     width: 34px; height: 34px;
     border-radius: 50%;
     background: {BLUE};
-    color: #ffffff;
+    color: {WHITE};
     font-weight: 700;
     margin-bottom: 8px;
 }}
@@ -192,7 +249,7 @@ footer {{ visibility: hidden; height: 0; }}
 .site-footer {{
     margin-top: 42px;
     padding-top: 20px;
-    border-top: 1px solid #e3e8f0;
+    border-top: 1px solid {BORDER};
     color: {GREY_TEXT};
     font-size: 0.87rem;
     line-height: 1.6;
